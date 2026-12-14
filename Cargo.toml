@@ -1,10 +1,10 @@
 [package]
 name = "waytime"
-version = "0.3.0"
+version = "0.3.1"
 edition = "2024"
-description = "Lightweight screen time and application usage tracker for Wayland"
+description = "Lightweight screen time and application usage tracker for Wayland - forked from nXoji/waytime"
 license = "MIT"
-repository = "https://github.com/nxoji/waytime"
+repository = "https://github.com/martrewes/waytime"
 readme = "README.md"
 keywords = ["wayland", "kde", "plasma", "screen-time", "productivity"]
 categories = ["command-line-utilities"]
