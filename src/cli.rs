@@ -1,7 +1,7 @@
 use chrono::{Local, NaiveDate, NaiveTime};
 use clap::{Parser, Subcommand};
 use comfy_table::presets::UTF8_FULL;
-use comfy_table::{Cell, CellAlignment, Table};
+use comfy_table::{Cell, CellAlignment, Color, Table};
 
 use crate::config::Config;
 use crate::db::Database;
@@ -481,16 +481,22 @@ pub fn run_report(
                 };
 
                 table.add_row(vec![
-                    Cell::new(app_display),
-                    Cell::new(app_time_str).set_alignment(CellAlignment::Right),
+                    Cell::new(app_display).fg(Color::DarkGrey),
+                    Cell::new(app_time_str)
+                        .set_alignment(CellAlignment::Right)
+                        .fg(Color::DarkGrey),
                     Cell::new(format!("({app_share:.1}% of category)"))
-                        .set_alignment(CellAlignment::Right),
+                        .set_alignment(CellAlignment::Right)
+                        .fg(Color::DarkGrey),
                 ]);
             }
         }
 
         println!("{table}");
-        println!("Total Screen Time: {}", format_duration(total_sec));
+        println!(
+            "Total Screen Time: \x1b[33m{}\x1b[0m",
+            format_duration(total_sec)
+        );
     } else if details {
         let summaries = db.get_detailed_summary_range(start_ts, end_ts)?;
         if summaries.is_empty() {
